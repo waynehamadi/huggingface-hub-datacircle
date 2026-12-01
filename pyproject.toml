@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "huggingface-hub-datacircle"
+version = "0.1.0"
+description = "Hugging Face InferenceClient tools for the Datacircle API: find the best GTM APIs"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["huggingface_hub>=0.24.6"]
+keywords = ["huggingface", "huggingface-hub", "inference", "tools", "function-calling", "tool-calling", "gtm", "api", "api-pricing", "b2b-data", "datacircle"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://datacircle.dev"
+Documentation = "https://api.datacircle.dev/v1/openapi.json"
+Repository = "https://github.com/waynehamadi/huggingface-hub-datacircle"
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/huggingface_hub_datacircle"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
